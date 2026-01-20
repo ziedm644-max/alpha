@@ -2,80 +2,94 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <title>المنصة التعليمية</title>
+  <title>منصة الطالب</title>
   <style>
     body {
       font-family: Arial;
-      background: #eef2f5;
+      background: #f4f6f8;
       direction: rtl;
-      margin: 0;
-    }
-    header {
-      background: #1e88e5;
-      color: white;
-      padding: 15px;
-      text-align: center;
-    }
-    .container {
       padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    .buttons {
       display: flex;
       flex-direction: column;
       gap: 15px;
+      max-width: 300px;
+      margin: auto;
     }
     button {
+      padding: 15px;
+      border-radius: 8px;
+      border: none;
       background: #1e88e5;
       color: white;
-      border: none;
-      padding: 15px;
       font-size: 16px;
-      border-radius: 8px;
       cursor: pointer;
-      width: 100%;
-      transition: 0.2s;
     }
     button:hover {
       background: #1565c0;
-    }
-    .logout {
-      background: #e53935;
-      margin-top: 20px;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1 id="welcome">
-    
-    </h1>
-  </header>
+  <div class="header">
+    <h1 id="welcome">أهلاً</h1>
+    <p id="stage"></p>
+  </div>
 
-  <div class="container">
-    <button onclick="goTo('courses.html')">1️⃣ الكورسات</button>
-    <button onclick="goTo('exam.html')">2️⃣ الامتحان لمدة محددة</button>
-    <button onclick="goTo('teacher_contact.html')">3️⃣ التواصل مع المدرس</button>
-    <button onclick="goTo('admin_contact.html')">4️⃣ التواصل مع مدير المنصة</button>
-    <button class="logout" onclick="logout()">تسجيل خروج</button>
+  <div class="buttons">
+    <button onclick="goCourses()">📚 الكورسات</button>
+    <button onclick="goExam()">📝 الامتحان</button>
+    <button onclick="contactTeacher()">💬 التواصل مع المدرس</button>
+    <button onclick="contactAdmin()">👑 التواصل مع المدير</button>
   </div>
 
   <script>
-    // جلب البيانات
+    // جلب البيانات من localStorage
     let name = localStorage.getItem("username");
+    let stage = localStorage.getItem("stage");
     let role = localStorage.getItem("role");
 
-    if (!name || !role) {
-      window.location.href = "login.html";
+    if (!name) {
+      window.location.href = "index.html";
     }
 
-    document.getElementById("welcome").innerText = "أهلاً بيك يا " + name;
-
-    function logout() {
-      localStorage.clear();
-      window.location.href = "login.html";
+    // عرض الترحيب والمرحلة الدراسية
+    document.getElementById("welcome").innerText = "أهلاً يا " + name;
+    if (role === "student") {
+      document.getElementById("stage").innerText = "المرحلة الدراسية: " + stage;
     }
 
-    function goTo(page) {
-      window.location.href = page;
+    // وظائف الأزرار
+    function goCourses() {
+      alert("📚 ستذهب إلى صفحة الكورسات (يمكنك إضافة رابط الصفحات هنا)");
+    }
+
+    function goExam() {
+      // رابط الامتحان حسب المرحلة
+      if (role === "student") {
+        window.location.href = "exam.html";
+      } else {
+        alert("❌ المدير لا يمكنه الدخول للامتحانات");
+      }
+    }
+
+    function contactTeacher() {
+      // رابط واتساب للمعلم
+      window.open("https://wa.me/201027793263", "_blank");
+    }
+
+    function contactAdmin() {
+      window.location.href = "admin_contact.html";
     }
   </script>
 
